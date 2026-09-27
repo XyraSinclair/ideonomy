@@ -8,7 +8,8 @@ description: >-
   declaring exhaustiveness because the largest or easiest visible case landed
   while the rest of the denominator stayed implicit and therefore unjudged.
   Triggers on audits, corpus ingestion, test coverage, literature reviews,
-  source enumeration, and any completeness claim that could hide an unlabeled
+  source enumeration, triage and prioritization ("top 5", "what to close",
+  backlog review), and any completeness claim that could hide an unlabeled
   remainder.
 ---
 
@@ -38,6 +39,13 @@ coverage compresses only after the residual denominator is named.
 5. **Refuse the word "complete" until the labels close.** If any element lacks a
    label, the work is partial. If the denominator itself is unstable, that is
    the first named gap.
+
+   In triage the labels are the decision's own closed vocabulary (advance,
+   close, merge, needs-owner, hold), each assigned from the element's own
+   text with a verbatim evidence quote. Never label a class at once: a
+   top-k answer and a close-them-all are coverage claims too (fieldnotes
+   2026-09-27: free prose left 29 of 57 threads unjudged and closed 13 by
+   class, 8 of which carried live work).
 
 6. **Persist the residual denominator.** Carry forward the named gaps rather
    than letting them vanish under a summary sentence.

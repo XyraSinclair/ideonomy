@@ -929,3 +929,35 @@ it has to act somewhere a single prepended sentence does not reach: on
 the gate, on which gap the typology names, or on the model's whole
 context rather than its opening line. The next arm to run is a stanced
 gate with at least five breaths per condition.
+
+## Triage is a coverage claim: prose top-k against a typed disposition (2026-09-27)
+
+One live backlog: 57 open work threads in a production engineering
+ledger, 40 of them a week or more old. The question was the operator's
+real one: which get the next agent-hours, which close. Four arms, same
+source file.
+
+| Arm | Shape | Wall | What it produced |
+|---|---|---|---|
+| A | frontier agent, free prose: top 5, close-list, structure | 4.5 min | sharp structural reads; 29 of 57 threads never mentioned; 13 audit threads closed as a class |
+| B1 | closed judge, 7 typed questions a thread, one packed call | 4.4 s | factual gates held (closing condition AUROC 0.95, operator-asked 0.80 against a regex read); stakes score flat, 2.23 to 2.78 across all 57 |
+| B2 | pairwise ratio sort, "value if finished this week" and "effort to close", 228 comparisons each | ~$2 | 56 of 56 adjacent ranks within 1 sigma, 37 of 114 order flips; the sorter certified its own noise |
+| C | the same frontier agent, forced to one closed-vocabulary row a thread (advance, close, merge, needs-owner, hold; stakes; a verbatim evidence quote) | 10 min | 57 of 57 labeled; every quote a verified substring |
+
+C on A's silence: of the 29 unmentioned threads, 18 advance, 6 hold, 3
+are the owner's own pending decisions, 2 close. Three of the owner's four
+real decisions sat in A's unlabeled remainder.
+
+C on A's class verdict: of the 13 audit threads A closed together, read
+one at a time 3 close, 8 carry live work (one keeps a nightly check
+red), 1 merges, and 1 holds a legal-terms decision. Disposal by class is
+where a flattened answer hides its denominator.
+
+What holds. A top-k answer is a completeness claim in disguise: it
+asserts the rest were judged. The generalist supplies the judgment; the
+typed row supplies the denominator; neither substitutes for the other.
+Closed judges earn their place as factual gates, not rankers, on dense
+engineering text. The residue C leaves: 35 of 57 advance and 27 score
+stakes 3, so exhaustive labeling does not yet rank. Scarcity has to be
+imposed, a fixed number of advance slots, before the ordering carries
+information. That is the next arm.
