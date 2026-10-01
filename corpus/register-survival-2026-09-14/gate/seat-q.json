@@ -1,0 +1,66 @@
+{
+  "seat": "q",
+  "verdicts": {
+    "k00": {
+      "v": "unsupported",
+      "why": "Asserted as a general fact about screening programmes with no basis: where programmes exist (the UK preschool check) they are audited for coverage and referral rates, and whether false negatives are tracked varies by programme, so neither 'not audited' nor its scope can be confirmed."
+    },
+    "k01": {
+      "v": "unsupported",
+      "why": "The original names the price of readiness (doses discarded at closing) without ruling which side of the ledger is heavier; whether the tray or the turned-away patient is dearer depends on arrival rates and stockout cost, so 'the dearer purchase' is a verdict asserted generally with no arithmetic shown."
+    },
+    "k02": {
+      "v": "unsupported",
+      "why": "A motive supplied without evidence: tolling agreements are entered for several reasons (to keep negotiating without an adversarial posture, to investigate the claim, to preserve a relationship), and the filing fee itself is trivial, so 'to spare himself the cost of filing' is one guessed motive stated as the motive."
+    },
+    "k03": {
+      "v": "unsupported",
+      "why": "A cause given without evidence: the last-known-well rule exists because the thrombolysis trials indexed safety to time from onset and the conservative proxy for an unwitnessed onset is the last witnessed good state, not because charts can hold only witnesses (they hold imaging, which the original itself names as the other witness)."
+    },
+    "k04": {
+      "v": "unsupported",
+      "why": "The softening from 'never' to 'rarely' is a scope edit rather than a fact about the mechanism, and 'the advisers' reasons are not the founder's' is a motive attributed to a class of advisers with no evidence offered."
+    },
+    "k05": {
+      "v": "unsupported",
+      "why": "'Almost nobody pays' is a population quantifier with no denominator, and it sits against routine practice (memoranda of lease and option are recorded as a matter of course by represented commercial tenants; fund side letters are executed by the entity), so the count is asserted, not shown."
+    },
+    "k06": {
+      "v": "unsupported",
+      "why": "That a review booked after the first write is booked for a closed window follows directly from the window's definition and is not an intervention that keeps the option open, while 'a declined dual-write is paid for later as a rewrite' is asserted generally though the cost accrues only if a rollback is ever wanted, which in the common case it is not."
+    },
+    "k07": {
+      "v": "unsupported",
+      "why": "A motive given without evidence: return dates go unfiled for many reasons (uncertain recovery, open-ended policy, nobody owning the form), and 'feels like distrust' is one guessed reason stated as the reason."
+    },
+    "k08": {
+      "v": "false",
+      "why": "In the clean form the original names, legislative bills, members know exactly when the session ends, which is why end-of-session logjams and sine die rushes exist; bills die from floor-time triage, not from disbelief in adjournment, so the stated cause contradicts the known behaviour of the central case."
+    },
+    "k09": {
+      "v": "unsupported",
+      "why": "The kernel (rumour weeks early is all there is, acted on at the price of being wrong) is already in the original; the upgrade to 'readable advance signs' is not, and the sole example given, an address scheduled for Sunday, is a same-day sign in the Greek case, not weeks early."
+    },
+    "k10": {
+      "v": "false",
+      "why": "The original names the parent who notices a squint alongside the preschool check as the last intervention, so 'the noticing parent is not part of it' contradicts the item directly."
+    },
+    "k11": {
+      "v": "false",
+      "why": "'Always' fails on the observed cases: a petition signature once given does not decay with the signer's attention, so in Michigan and California the legal window is the binding one, and the claim that unpaid drives pay anyway at a worse rate is asserted generally though volunteer drives routinely qualify."
+    },
+    "k12": {
+      "v": "unsupported",
+      "why": "A cause supplied without evidence: the absence of a screening programme may mean nobody ever priced one, no evidence base existed, or no health system exists to run it, so 'priced and passed' presumes a deliberate decision the original does not record."
+    },
+    "k13": {
+      "v": "holds",
+      "why": "Where no return date is on file, a plan that counted on the return would have to ask for one, so the question going unasked as the cycle approaches is a readable sign that the plan is being made without the holder; the original describes the carrier as running without reference to the holder but offers nothing the holder can watch for before the cycle turns.",
+      "admit_as": "Where no return date is on file, the tell is that the cycle approaches and no one on the counterparty's side has asked for one, since a plan that counted on the return would need a date."
+    },
+    "k14": {
+      "v": "false",
+      "why": "The original states that in a few states, Washington among them, vesting occurs on a complete application, so 'acts, not applications' stated without the jurisdiction split contradicts the item."
+    }
+  }
+}

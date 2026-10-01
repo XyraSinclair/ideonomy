@@ -1,0 +1,66 @@
+{
+  "seat": "p",
+  "verdicts": {
+    "k00": {
+      "v": "unsupported",
+      "why": "Asserted as a general fact about screening programmes with nothing behind it; programme evaluations routinely report sensitivity and late-presenting cases, so whether a given programme is audited for misses is an empirical matter the claim does not settle, and the original's mechanism concerns the case where no programme exists at all."
+    },
+    "k01": {
+      "v": "unsupported",
+      "why": "The original names the trade without pricing it; which side is dearer turns on dose cost against the cost of a patient turned away, and in the largest known case (pandemic vaccination guidance) authorities judged the opposite, so 'on the arithmetic' asserts a general sum with no numbers."
+    },
+    "k02": {
+      "v": "unsupported",
+      "why": "A motive supplied without evidence; tolling agreements are entered to negotiate without a filed posture, to investigate pre-suit, or at the defendant's request, and sparing the filing fee is one reason among several, not the mechanism's."
+    },
+    "k03": {
+      "v": "unsupported",
+      "why": "A cause given without evidence; the last-known-well rule descends from the enrolment criteria of the lysis trials and the time-dependence of haemorrhage risk, and charts hold imaging findings too, as the original's own WAKE-UP case shows."
+    },
+    "k04": {
+      "v": "unsupported",
+      "why": "The 'rarely not never' softening is a hedge on what the original already says, and the novel part, that advisers' reasons diverge from the founder's, is a motive attributed to a whole class without evidence."
+    },
+    "k05": {
+      "v": "false",
+      "why": "Recording a memorandum of lease or option is standard commercial practice and fund side letters are routinely executed by the fund entity, so 'almost nobody pays' is contradicted by ordinary institutional conduct; the original's cases are unrecorded by selection, not because recording is rare."
+    },
+    "k06": {
+      "v": "unsupported",
+      "why": "The first clause is a corollary of the window the original already defines (any reversal decision must fall before the first write), and the second asserts a general cost law with no basis: a declined dual-write costs nothing if no rollback is needed and a reverse migration or lost data if one is, not necessarily a rewrite."
+    },
+    "k07": {
+      "v": "unsupported",
+      "why": "A motive given without evidence, and one that fits at most the leave case; return dates go unfiled as often because the holder cannot know them (illness, caregiving) and not at all for budget lines, supplier lines, or founder seats."
+    },
+    "k08": {
+      "v": "false",
+      "why": "Legislators know the adjournment date precisely, as the end-of-session rush shows, and bills die by the thousand from floor time and priority, not from disbelief in the calendar; the attributed cause contradicts how the clean case actually behaves."
+    },
+    "k09": {
+      "v": "unsupported",
+      "why": "The original already carries the true part (the only intervention is a transfer on rumour, at the price of being wrong), and the novel part overstates it: 'readable' signs 'weeks early' is not a property of the class (a delisting or licence suspension can come cold), and the Sunday-address example is hours early and Greek."
+    },
+    "k10": {
+      "v": "false",
+      "why": "The original names 'the preschool vision check and the parent who notices a squint' together as the last intervention, so excluding the parent contradicts the item's own text."
+    },
+    "k11": {
+      "v": "false",
+      "why": "'Always the shorter' contradicts the original's 'written by the rule or by the assenter's own attention' and the tender-offer case, where the offer's expiry binds and shareholder attention does not; the second clause is a general cost claim with no basis."
+    },
+    "k12": {
+      "v": "unsupported",
+      "why": "A cause given without evidence; many absent programmes were never proposed or priced at all, so attributing every absence to a priced refusal asserts a decision that in many places was never made."
+    },
+    "k13": {
+      "v": "holds",
+      "why": "The original names what is absent (a decline) and the cycle that runs without the holder but names no observable; the counterparty's ceased inquiry is a true sign across the leave, supplier, and founder cases and changes what the holder watches for.",
+      "admit_as": "The tell is on the counterparty's side, since no one will decline: nobody has asked when the holder is coming back, and where no dated return is on file that silence is the cycle already planning without the holder."
+    },
+    "k14": {
+      "v": "false",
+      "why": "The original states that in some jurisdictions, as in Washington, vesting is on a complete application, so 'acts, not applications' stated without the split contradicts the item's own carrier."
+    }
+  }
+}
