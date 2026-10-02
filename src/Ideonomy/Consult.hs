@@ -184,15 +184,23 @@ atlasSize :: Atlas -> Int
 atlasSize a = length a.entries
 
 -- | The top @k@ instruments for a situation; @Nothing@ filters mean "all".
--- Score is @Σ idf·log1p(tf)@ over the matched query tokens.
+-- Score is BM25 over the matched query tokens: @Σ idf·tf·(k1+1)/(tf + k1·(1-b+b·len/avglen))@
+-- with k1 = 1.2, b = 0.75, len the record's weighted token mass. Without the length
+-- term the largest records won on vocabulary alone (corpus/baseline-2026-10-02).
 consult :: Atlas -> String -> Int -> Maybe String -> Maybe String -> [Instrument]
 consult a query k tier' kind' =
   [ inst { score = roundTo 3 s, hits = hs }
   | (s, inst, hs) <- take k (sortOn (\(s, inst, _) -> (Down s, inst.name)) scored) ]
   where
     q = Set.toAscList (Set.fromList (tokens query))
+    lenOf tf = sum (M.elems tf)
+    avgLen = sum (map (lenOf . snd) a.entries) / fromIntegral (max 1 (atlasSize a))
+    bm25 tf t =
+      let f = tf M.! t
+          norm = 1.2 * (0.25 + 0.75 * lenOf tf / avgLen)
+       in a.idf M.! t * f * 2.2 / (f + norm)
     scored =
-      [ (sum [a.idf M.! t * log1p (tf M.! t) | t <- hs], inst, hs)
+      [ (sum [bm25 tf t | t <- hs], inst, hs)
       | (inst, tf) <- a.entries
       , maybe True (== inst.tier) tier'
       , maybe True (== inst.kind) kind'

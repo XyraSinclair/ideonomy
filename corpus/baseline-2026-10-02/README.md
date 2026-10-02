@@ -30,5 +30,17 @@ does not explain why the winners are these four rather than other large
 maps. Raw situations and consult outputs are an operator's private
 internals and are kept off this repo; counts only.
 
-Next: length-normalize the score (BM25's document-length term), rerun
-the census, then run the three arms.
+Fix, same day: `consult` now scores BM25 (k1 1.2, b 0.75, length = a
+record's weighted token mass). Same 385 rows:
+
+| scoring | distinct top-1 maps | top map share | next four |
+|---|---|---|---|
+| Σ idf·log1p(tf) | 17 | context-horizons 58% | composition-yields 63, form-yields 22, denominator-manufactures 21, window-successions 14 |
+| BM25 | 39 | context-horizons 31% | environment-loops 59, composition-yields 50, window-successions 34, form-yields 17 |
+
+Denominator-manufactures, the largest record, drops out of the top
+eight. Context-horizons keeps the lead, plausibly on merit: the queue is
+an agent fleet's work, and context limits are its weather. Short
+situations still route to the obvious map ("a permission that lapses if
+nobody renews it" → option-expiries). The three arms can now differ;
+they are the next run.
