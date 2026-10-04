@@ -39,6 +39,7 @@ revision, not embarrassment to hide.
    - rules, incentives, or metrics are being set -> `design-the-mechanism-from-the-desired-equilibrium`
    - local pieces work but the global attack stalls -> `localize-then-glue`
    - no honest oracle exists; the question is taste, ethics, register, or strategy -> `triangulate-without-oracle`
+   - systems share a name but maybe not semantics -> `dissect-the-design-space`
    - completeness is being claimed -> `prove-the-coverage-denominator`
    - the session is ending -> `carry-the-residue-forward-across-sessions`
 

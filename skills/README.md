@@ -49,6 +49,7 @@ below.
 | [`coin-the-missing-concept`](coin-the-missing-concept/SKILL.md) | turn awkward circumlocution into a named concept with a membership test | `L(corpus\|structure)` drops, the definition predicts a real unlisted case |
 | [`design-the-mechanism-from-the-desired-equilibrium`](design-the-mechanism-from-the-desired-equilibrium/SKILL.md) | build rules backward from the incentive-compatibility constraint | desired behavior is a verified best-response; machine-checked, not attested |
 | [`localize-then-glue`](localize-then-glue/SKILL.md) | solve on patches; the obstruction to gluing is a named invariant | overlap discrepancy is zero (glues) or a named invariant with a reason |
+| [`dissect-the-design-space`](dissect-the-design-space/SKILL.md) | turn a same-named family into witnessed dimensions, place every instance, count the product and read its empty cells | no two behaviorally distinct instances share coordinates, every dimension has a witness, zero blank placements, conditional count and occupancy stated |
 | [`prove-the-coverage-denominator`](prove-the-coverage-denominator/SKILL.md) | partition the full space into covered / unpromoted / named-gap / ruled-out | zero unlabeled elements, or the work is explicitly "partial" |
 | [`route-to-the-right-move`](route-to-the-right-move/SKILL.md) | diagnose the problem shape and dispatch to the right skill | the chosen skill's gate fires, else re-dispatch and log the misroute |
 
