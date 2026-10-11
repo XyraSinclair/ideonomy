@@ -125,3 +125,18 @@ deal-flow-sources 0.58 on the negotiation question, leverage-discoveries
 asked only on request: their `of` is a chart title, and a title put to
 the judge reads as topical relevance and fires on everything (six of
 532 held for a one-line situation; forty-two for a long one).
+
+## The loop closed once (2026-10-10, late)
+
+`widen` now takes a situation. The deepest none of the sixteen — a
+parser-leniency design, nearest map 0.05 — was handed to it: eight
+specs proposed, two kept by the gate (*representational-boundary-
+failures*, "a failure of a parsing or interpretive system to
+distinguish between a container and its contents"; *robustness-
+principle-implementation-patterns*). One `climb` breath grew the first
+0 → 14. Re-consulted, the same situation now reads 0.34 against that
+list (nearest, from 0.05); at `--hold 0.3` the member read names XXE at
+0.85 with none-of-these 0.88 — adjacent, not it, and the judge says so.
+One breath moved a none most of the way to a hold without a human
+naming the list. The situation itself is consumed, never stored: only
+the spec is written.

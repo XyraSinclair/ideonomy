@@ -10,7 +10,12 @@
 --   strike, cooperation, convincing, deal flow, psyop) crossed with the
 --   generative angle each domain under-serves;
 -- * Gunkel's 236 divisions as lenses (each division names a kind of list);
--- * the existing lists themselves, as parents for cross-products.
+-- * the existing lists themselves, as parents for cross-products;
+-- * or a gap: a situation @consult@ found no list holding. Given one, the
+--   proposals are the lists whose item type that situation belongs to —
+--   growth directed by where situations actually fall, the atlas's
+--   /none/ closing into Gunkel's find-gaps step. The situation is consumed,
+--   not stored: the spec is the abstraction and only it is written.
 --
 -- Output: candidate specs -> gate (is this a genuine, enumerable,
 -- non-duplicate list of real categories?) -> the catalog's
@@ -18,11 +23,13 @@
 -- deserve a climb. Cheap by construction.
 --
 -- > ideonomy widen --k 40
+-- > ideonomy widen "the situation nothing held" --k 8
+-- > ideonomy widen --file situation.md
 module Ideonomy.Widen (Spec (..), domains, existingNames, propose, gate, cli) where
 
 import Data.Char (isLetter, toLower, toUpper)
 import qualified Data.Set as Set
-import Ideonomy.Cli (optInt, parseArgs, positionals, usage)
+import Ideonomy.Cli (opt, optInt, parseArgs, positionals, usage)
 import Ideonomy.Climb (loadGrown)
 import Ideonomy.Data (dataFile)
 import Ideonomy.Divisions (divisions)
@@ -65,12 +72,18 @@ title = go False
       | otherwise = c : go False cs
 
 -- | @k@ proposed specs from the cheap tier, seeded with 24 divisions drawn
--- by @seed@ (the raw records, in reply order).
-propose :: Int -> Int -> IO [Value]
-propose k seed = do
+-- by @seed@ (the raw records, in reply order); with a gap, specs whose item
+-- type the gap situation belongs to.
+propose :: Int -> Int -> Maybe String -> IO [Value]
+propose k seed gap = do
   reply <- askJson cheap prompt
   pure (asArray (key "specs" reply))
   where
+    gapStr = case gap of
+      Nothing -> ""
+      Just g -> "A situation none of the database's lists currently holds:\n\n" ++ g ++ "\n\n"
+        ++ "Every spec you propose must be a list this situation would be an instance of ONE item of — "
+        ++ "a genuine family the situation belongs to, never a list built around this one case.\n\n"
     lenses = fst (sample 24 divisions (mkRng seed))
     lensStr = joinWith "\n" ["- " ++ title theme ++ " (" ++ greek ++ ")" | (theme, greek) <- lenses]
     domStr = joinWith ", " domains
@@ -79,6 +92,7 @@ propose k seed = do
       ++ "Patrick Gunkel's science of systematic lists. A good list spec is a "
       ++ "family of real, mutually-distinct categories that an analyst would "
       ++ "find load-bearing, phrased so its items combine with other lists.\n\n"
+      ++ gapStr
       ++ "Seed domains (bias toward these): " ++ domStr ++ ".\n\n"
       ++ "Gunkel divisions to use as lenses (each names a KIND of list):\n"
       ++ lensStr ++ "\n\n"
@@ -121,21 +135,27 @@ gate specs have
       o <- maybe (ioError (userError ("spec " ++ show n ++ " without \"of\""))) pure (s !? "of" >>= asString)
       pure Spec { name = n, of_ = o, why = field "why" s, gateWhy = gw }
 
--- | @ideonomy widen [--k 40] [--seed 0]@
+-- | @ideonomy widen [SITUATION] [--file PATH] [--k 40|8] [--seed 0]@
 cli :: [String] -> IO ()
 cli argv = do
-  let a = parseArgs [] ["k", "seed"] argv
-  case positionals a of
-    [] -> pure ()
-    _ -> usage "usage: ideonomy widen [--k 40] [--seed 0]"
+  let a = parseArgs [] ["k", "seed", "file"] argv
+      usageLine = "usage: ideonomy widen [SITUATION] [--file PATH] [--k 40, or 8 with a situation] [--seed 0]"
+  positional <- case positionals a of
+    [] -> pure Nothing
+    [s] -> pure (Just s)
+    _ -> usage usageLine
+  gap <- case opt "file" a of
+    Just path -> Just <$> readFile path
+    Nothing -> pure positional
   have <- existingNames
-  specs <- propose (optInt "k" 40 a) (optInt "seed" 0 a)
+  specs <- propose (optInt "k" (maybe 40 (const 8) gap) a) (optInt "seed" 0 a) gap
   kept0 <- gate specs have
   -- de-dupe against prior specs by name
   let kept = reverse (snd (foldl (\(seen, acc) s -> if s.name `Set.member` seen then (seen, acc) else (Set.insert s.name seen, s : acc)) (have, []) kept0))
   out <- dataFile "list-specs.jsonl"
   createDirectoryIfMissing True (takeDirectory out)
-  appendFile out (concat [render (record s) ++ "\n" | s <- kept])
+  let via = maybe "widen" (const "widen --gap") gap
+  appendFile out (concat [render (record via s) ++ "\n" | s <- kept])
   total <- do
     exists <- doesFileExist out
     if exists then length . lines <$> readFile out else pure 0
@@ -143,6 +163,6 @@ cli argv = do
             ++ " (" ++ show total ++ " total)")
   mapM_ (\s -> putStrLn ("  + " ++ s.name ++ ": " ++ s.of_)) kept
   where
-    record s = obj
+    record via s = obj
       [ ("name", str s.name), ("of", str s.of_), ("why", str s.why), ("gate_why", str s.gateWhy)
-      , ("status", str "spec"), ("source", obj [("tier", str "spec"), ("via", str "widen.py")]) ]
+      , ("status", str "spec"), ("source", obj [("tier", str "spec"), ("via", str via)]) ]

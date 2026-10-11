@@ -974,3 +974,11 @@ asked for their member with none-of-these allowed, exit 1 on none so
 the gap is a signal `widen` can read. Canon lists carry titles, not
 item-type sentences, and are asked only on `--tier canon`.
 
+## Widen takes the gap (2026-10-10)
+
+`consult`'s none hands the situation to `widen`, which proposes the
+lists that situation would be an item of; the gate keeps the genuine
+families and `climb` grows them. Run once: a 0.05 none became a 0.34
+nearest after one breath, with the member read honestly adjacent.
+Record and numbers in
+[`corpus/baseline-2026-10-02/README.md`](../corpus/baseline-2026-10-02/README.md).

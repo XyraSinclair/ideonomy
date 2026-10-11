@@ -178,6 +178,7 @@ ideonomy parley "name the release" \
 ideonomy residue --topic mywork open      # cross-session residue ledger
 ideonomy consult "your situation"         # every map asked by judgment; the ones that hold, as instruments; none is an answer
 ideonomy consult --file plan.md --frame audit   # label every member: present / ruled-out / unlabeled
+ideonomy widen --file plan.md              # a situation nothing held: propose the lists it belongs to, gate, spec
 ideonomy fences                           # the inter-map graph: where each map hands a case to a neighbour
 ideonomy fences enumeration-stalls        # one map's fences out (rule, case) and in
 ideonomy stall option-expiries            # one map against enumeration-stalls: read, unreadable, restart move
