@@ -176,7 +176,7 @@ ideonomy parley "name the release" \
     --party ops='claude -p {prompt}' --party brand='codex exec {prompt}' \
     --constraint 'ops:must be greppable' --constraint 'brand:must not be generic'
 ideonomy residue --topic mywork open      # cross-session residue ledger
-ideonomy consult "your situation" --k 3   # the maps it belongs to, as instruments, offline
+ideonomy consult "your situation"         # every map asked by judgment; the ones that hold, as instruments; none is an answer
 ideonomy consult --file plan.md --frame audit   # label every member: present / ruled-out / unlabeled
 ideonomy fences                           # the inter-map graph: where each map hands a case to a neighbour
 ideonomy fences enumeration-stalls        # one map's fences out (rule, case) and in

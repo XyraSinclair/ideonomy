@@ -1,5 +1,6 @@
--- | Consult the atlas — the lists and maps a situation belongs to, handed
--- back as instruments.
+-- | Consult the atlas — every list and map asked whether the situation is
+-- an instance of its item type, the ones that hold handed back as
+-- instruments, and /none/ a legal answer that names a territory to grow.
 --
 -- The catalog stores its information in denominators, partitions, orders,
 -- and gates (README). A plan or brainstorm that never opens the atlas
@@ -9,78 +10,52 @@
 -- stand on, members to check off, edges to walk, probes already written as
 -- small experiments.
 --
--- Retrieval is lexical and offline, so a map whose vocabulary differs from
--- yours can be missed — every hit prints its @of@ sentence so the miss is
--- visible. The judgment is the caller's: which members the plan contains,
--- which are ruled out, which stay unlabeled. @--frame audit@ prints the
--- coverage frame that turns that judgment into a labeled denominator
--- instead of a feeling (the gate of @prove-the-coverage-denominator@).
+-- Routing is judgment, not retrieval. Each list's @of@ sentence becomes a
+-- yes/no over the situation and all of them go to @judge@ (typed-judgment:
+-- one prefill pass per question, no generation) in one call; a map that
+-- holds is then asked which of its members is the mechanism at work, with
+-- none-of-these allowed. A lexical router cannot say no — on sixteen real
+-- situations it returned two maps every time while the honest answer was
+-- none (corpus/baseline-2026-10-02) — and the catalog's precision is the
+-- point: most situations are instances of none of its maps, and the ones
+-- that fire nothing are where the catalog grows next (@widen@).
+--
+-- Only the grown tier is asked by default: its @of@ sentences are item-type
+-- definitions the @check@ gate admitted, and a definition can be asked.
+-- Canon lists carry Gunkel's chart titles — "emotions", "96 known
+-- illusions" — and a title cannot be asked; put to the judge it reads as
+-- topical relevance and fires on everything. @--tier canon@ asks them
+-- anyway, for a reader who wants that.
 --
 -- > ideonomy consult "raising a seed round with four months of cash"
--- > ideonomy consult --file plan.md --frame audit --k 2
+-- > ideonomy consult --file plan.md --frame audit
 -- > ideonomy consult --from-residue mywork      # what last session left open
 -- > ideonomy consult --file plan.md --frame audit --model 'claude -p {prompt}'
 --
--- Deterministic: same catalog, same query, same order.
+-- Exit 1 when nothing holds, so the gap is a signal a pipeline can read.
 module Ideonomy.Consult
-  ( stop, fieldWeights, stem, tokens, handle
+  ( handle
   , Instrument (..), instrument
-  , Atlas, atlas, atlasSize, consult
+  , Atlas, atlas, atlasSize
+  , request, judgments, memberRequest, memberJudgment, consult
   , render, renderAudit
   , cli
   ) where
 
-import Data.Char (isAsciiLower, isDigit, isSpace, toLower)
+import Data.Char (isSpace)
 import Data.List (isPrefixOf, sortOn)
 import qualified Data.Map.Strict as M
 import Data.Ord (Down (..))
-import qualified Data.Set as Set
 import qualified Ideonomy.Canon as Canon
-import Ideonomy.Cli (flag, opt, optInt, parseArgs, positionals, usage)
-import Ideonomy.Json ((!?), asArray, asString)
+import Ideonomy.Cli (flag, opt, parseArgs, positionals, usage)
+import Ideonomy.Json ((!?), asArray, asInt, asNumber, asString)
 import qualified Ideonomy.Json as J
 import Ideonomy.List (Ideolist (..))
 import Ideonomy.Models (command, mkCommand)
 import qualified Ideonomy.Residue as R
-import Ideonomy.Util (joinWith, replace, roundTo, strip)
-import Numeric (log1p)
+import Ideonomy.Util (joinWith, roundTo, strip)
 import System.Exit (ExitCode (..), exitWith)
-
-stop :: Set.Set String
-stop = Set.fromList $ words
-  "a an the and or but if then than that this these those of for to in on at by \
-  \with from as is are was were be been being it its into over under about \
-  \between through after before during without within against not no nor so \
-  \such can could may might must shall should will would do does did done have \
-  \has had having we our you your they their them he she his her who whom which \
-  \what when where why how any all each every some more most much many one two \
-  \first next also just only very own same other another there here out up down \
-  \per via etc make keep get use way thing three four five six seven eight nine ten"
-
-fieldWeights :: [(String, Double)]
-fieldWeights =
-  [ ("name", 3.0), ("of", 3.0), ("questions", 2.0), ("axis", 2.0)
-  , ("register", 1.5), ("items", 1.0), ("labels", 1.0), ("limits", 0.5) ]
-
-stem :: String -> String
-stem t
-  | n > 4 && "ies" `endsWith` t = take (n - 3) t ++ "y"
-  | n > 4 && "ing" `endsWith` t = take (n - 3) t
-  | n > 3 && "s" `endsWith` t && not ("ss" `endsWith` t) = take (n - 1) t
-  | otherwise = t
-  where
-    n = length t
-    endsWith suf s = suf == drop (length s - length suf) s
-
--- | Lower-case ASCII @[a-z0-9]+@ runs longer than two characters, minus
--- stop words, stemmed.
-tokens :: String -> [String]
-tokens text = [stem t | t <- runs (map toLower text), length t > 2, t `Set.notMember` stop]
-  where
-    ok c = isAsciiLower c || isDigit c
-    runs s = case dropWhile (not . ok) s of
-      [] -> []
-      s' -> let (w, rest) = span ok s' in w : runs rest
+import System.Process (proc, readCreateProcessWithExitCode)
 
 -- | The memorable name in front of an item's mechanism sentence; canon
 -- items carry no colon and are returned whole (clipped to 60).
@@ -93,13 +68,15 @@ handle item = case break (== ':') item of
     width = 60
     stripEnd = reverse . dropWhile isSpace . reverse
 
+-- ------------------------------------------------------------- instruments
+
 data Instrument = Instrument
   { name :: String
   , tier :: String
   , kind :: String
   , of_ :: String
-  , score :: Double
-  , hits :: [String]                         -- ^ query tokens that matched
+  , holds :: Double                          -- ^ P(the situation is an instance), once asked
+  , member :: Maybe (String, Double, Double) -- ^ (handle, its P, P none-of-these) for a map that holds
   , axis :: String
   , axisNote :: String
   , members :: [(String, String)]            -- ^ (handle, full item text)
@@ -116,8 +93,8 @@ instrument l = Instrument
   , tier = field "tier" "session" src
   , kind = field "kind" "list" src
   , of_ = l.of_
-  , score = 0
-  , hits = []
+  , holds = 0
+  , member = Nothing
   , axis = field "axis" "" ser
   , axisNote = field "note" "" ser
   , members = [(handle it, it) | it <- l.items]
@@ -145,80 +122,116 @@ instrument l = Instrument
       Just (J.String s) -> [s]
       _ -> []
 
--- | The searchable text of each field.
-fields :: Instrument -> String -> [(String, String)]
-fields inst register =
-  [ ("name", replace "." " " (replace "-" " " inst.name))
-  , ("of", inst.of_)
-  , ("questions", unwords' inst.questions)
-  , ("axis", inst.axis)
-  , ("register", register)
-  , ("items", unwords' [t | (_, t) <- inst.members])
-  , ("labels", unwords' [lb | (_, _, lb) <- inst.edges])
-  , ("limits", unwords' inst.limits) ]
-  where unwords' = joinWith " "
-
--- | The whole catalog, both provenance tiers, indexed once per process.
-data Atlas = Atlas
-  { entries :: [(Instrument, M.Map String Double)]   -- ^ per instrument: token -> weighted tf
-  , idf :: M.Map String Double
-  }
+-- | The whole catalog, both provenance tiers.
+type Atlas = [Instrument]
 
 atlas :: IO Atlas
 atlas = do
   canon <- Canon.lists Canon.Canon
   grown <- Canon.lists Canon.Grown
-  let entries = [(instrument l, tfOf l) | l <- canon ++ grown]
-      df = M.fromListWith (+) [(t, 1 :: Int) | (_, tf) <- entries, t <- M.keys tf]
-      n = fromIntegral (max (length entries) 1) :: Double
-  pure Atlas { entries = entries, idf = M.map (\d -> log (1 + n / fromIntegral d)) df }
-  where
-    tfOf l =
-      let inst = instrument l
-          register = maybe "" id (l.source >>= (!? "register") >>= asString)
-          fs = fields inst register
-       in M.fromListWith (+)
-            [ (t, w) | (fname, w) <- fieldWeights, Just txt <- [lookup fname fs], t <- tokens txt ]
+  pure (map instrument (canon ++ grown))
 
 atlasSize :: Atlas -> Int
-atlasSize a = length a.entries
+atlasSize = length
 
--- | The top @k@ instruments for a situation; @Nothing@ filters mean "all".
--- Score is BM25 over the matched query tokens: @Σ idf·tf·(k1+1)/(tf + k1·(1-b+b·len/avglen))@
--- with k1 = 1.2, b = 0.75, len the record's weighted token mass. Without the length
--- term the largest records won on vocabulary alone (corpus/baseline-2026-10-02).
-consult :: Atlas -> String -> Int -> Maybe String -> Maybe String -> [Instrument]
-consult a query k tier' kind' =
-  [ inst { score = roundTo 3 s, hits = hs }
-  | (s, inst, hs) <- take k (sortOn (\(s, inst, _) -> (Down s, inst.name)) scored) ]
+-- ---------------------------------------------------------------- judgment
+
+-- | One @judge@ request: the situation as the shared state, one yes/no per
+-- instrument, its @of@ sentence as the question.
+request :: Atlas -> String -> J.Value
+request insts situation = J.obj
+  [ ("state", J.str situation)
+  , ("questions", J.Array
+      [ J.obj [("id", J.str i.name), ("type", J.str "noul"), ("text", J.str (ask i))] | i <- insts ]) ]
+  where ask i = "This situation contains an instance of the following: " ++ i.of_
+
+-- | The (id, P) pairs of a @judge@ reply.
+judgments :: J.Value -> Either String [(String, Double)]
+judgments v = case v !? "answers" of
+  Just (J.Array as) -> traverse one as
+  _ -> Left "judge reply carries no answers"
   where
-    q = Set.toAscList (Set.fromList (tokens query))
-    lenOf tf = sum (M.elems tf)
-    avgLen = sum (map (lenOf . snd) a.entries) / fromIntegral (max 1 (atlasSize a))
-    bm25 tf t =
-      let f = tf M.! t
-          norm = 1.2 * (0.25 + 0.75 * lenOf tf / avgLen)
-       in a.idf M.! t * f * 2.2 / (f + norm)
-    scored =
-      [ (sum [bm25 tf t | t <- hs], inst, hs)
-      | (inst, tf) <- a.entries
-      , maybe True (== inst.tier) tier'
-      , maybe True (== inst.kind) kind'
-      , let hs = [t | t <- q, t `M.member` tf]
-      , not (null hs) ]
+    one a = case (a !? "id" >>= asString, a !? "p" >>= asNumber) of
+      (Just i, Just x) -> Right (i, x)
+      _ -> Left ("judge answer lacks id or p: " ++ J.render a)
+
+-- | For an instrument that holds: which member is the mechanism at work, with
+-- none-of-these allowed. The quality tier, since the choice is wide.
+memberRequest :: Instrument -> String -> J.Value
+memberRequest inst situation = J.obj
+  [ ("state", J.str situation)
+  , ("tier", J.str "quality")
+  , ("questions", J.Array [ J.obj
+      [ ("id", J.str "member"), ("type", J.str "choice")
+      , ("text", J.str "Which of these is the mechanism at work in the situation? Each option is one way the phenomenon happens.")
+      , ("options", J.list [take 400 t | (_, t) <- inst.members]) ] ]) ]
+
+-- | (handle of the winning member, its P, P none-of-these).
+memberJudgment :: Instrument -> J.Value -> Either String (String, Double, Double)
+memberJudgment inst v = case v !? "answers" of
+  Just (J.Array [a])
+    | Just ix <- a !? "top_index" >>= asInt
+    , Just none <- a !? "none_p" >>= asNumber
+    , Just x <- (a !? "dist") >>= \d -> lookupAt ix (asArray d) >>= asNumber
+    , Just (h, _) <- lookupAt ix inst.members
+    -> Right (h, x, none)
+  _ -> Left ("judge member reply malformed for " ++ inst.name ++ ": " ++ J.render v)
+  where
+    lookupAt i xs = case drop i xs of
+      (y : _) | i >= 0 -> Just y
+      _ -> Nothing
+
+-- | Shell out to @judge@ (typed-judgment), one request per line, one reply
+-- per line; an exception for any transport or parse failure. Boot
+-- libraries have no HTTP client and @judge@ owns its own transport.
+judge :: [J.Value] -> IO [J.Value]
+judge [] = pure []
+judge reqs = do
+  (code, out, err) <- readCreateProcessWithExitCode (proc "judge" ["--jsonl"]) (unlines (map J.render reqs))
+  case code of
+    ExitSuccess -> either (\e -> ioError (userError ("judge: reply is not JSON: " ++ e))) pure
+                     (traverse J.parse (filter (not . null . strip) (lines out)))
+    ExitFailure n -> ioError (userError ("judge: exit " ++ show n ++ ": " ++ take 500 (strip (err ++ out))))
+
+-- | Ask every instrument whether the situation is an instance of it, then
+-- ask every holding instrument for its member. Returns the instruments that hold
+-- at or above @hold@, by P descending, and the three nearest below it.
+consult :: Atlas -> String -> Double -> IO ([Instrument], [Instrument])
+consult insts situation hold = do
+  reply <- judge [request insts situation] >>= \case
+    [r] -> pure r
+    rs -> ioError (userError ("judge: expected one reply, got " ++ show (length rs)))
+  ps <- either (ioError . userError) pure (M.fromList <$> judgments reply)
+  let scored = sortOn (Down . (.holds)) [i { holds = x } | i <- insts, Just x <- [M.lookup i.name ps]]
+      (holding, rest) = span ((>= hold) . (.holds)) scored
+      maps = [i | i <- holding, not (null i.members)]
+  replies <- judge [memberRequest m situation | m <- maps]
+  found <- either (ioError . userError) pure (sequence [memberJudgment m r | (m, r) <- zip maps replies])
+  let byName = M.fromList (zip (map (.name) maps) found)
+  pure ([i { member = M.lookup i.name byName } | i <- holding], take 3 rest)
 
 -- ---------------------------------------------------------------- rendering
 
+showP :: Double -> String
+showP = J.render . J.dbl . roundTo 2
+
+nearest :: [Instrument] -> String
+nearest near = joinWith ", " [i.name ++ " " ++ showP i.holds | i <- near]
+
 render :: Bool -> Instrument -> String
 render full inst = joinWith "\n" $
-  [ "=== " ++ inst.name ++ "  [" ++ inst.tier ++ " " ++ inst.kind ++ "; score "
-    ++ J.render (J.dbl inst.score) ++ "; matched: " ++ joinWith ", " inst.hits ++ "]"
+  [ "=== " ++ inst.name ++ "  [" ++ inst.tier ++ " " ++ inst.kind ++ "; holds " ++ showP inst.holds ++ "]"
   , "of: " ++ inst.of_ ]
+  ++ (case inst.member of
+        Just (h, x, none)
+          | none < 0.9 -> ["member: " ++ h ++ "  (" ++ showP x ++ "; none-of-these " ++ showP none ++ ")"]
+          | otherwise -> ["member: none of these holds (none-of-these " ++ showP none ++ "); nearest " ++ h ++ " " ++ showP x]
+        Nothing -> [])
   ++ (if null inst.axis then [] else
       [ "axis: " ++ inst.axis
       , "  Place the situation on this axis before reading the members: the neighbors of that stop are what to expect next." ])
   ++ ["members (" ++ show (length inst.members) ++ "):"]
-  ++ ["  - " ++ (if full then t else h) | (h, t) <- inst.members]
+  ++ ["  " ++ mark h ++ " " ++ (if full then t else h) | (h, t) <- inst.members]
   ++ (if null inst.edges then [] else
       "edges (what a move recruits or forecloses):"
       : ["  " ++ x ++ " -> " ++ y ++ ": " ++ lb | (x, y, lb) <- inst.edges])
@@ -231,6 +244,10 @@ render full inst = joinWith "\n" $
   ++ (if null inst.fences then [] else
       "fences (where a neighbouring map takes the case):"
       : ["  -> " ++ n ++ " (" ++ k ++ "): " ++ r | (n, k, r) <- inst.fences])
+  where
+    mark h = case inst.member of
+      Just (h', _, none) | h' == h && none < 0.9 -> ">"
+      _ -> "-"
 
 -- | The coverage frame: every member of every chosen map gets a label, or
 -- the audit is declared partial. Zero unlabeled elements is the gate.
@@ -259,27 +276,33 @@ renderAudit insts situation = joinWith "\n" $
 -- ---------------------------------------------------------------------- CLI
 
 usageLine :: String
-usageLine = "usage: ideonomy consult [SITUATION] [--file PATH] [--k 3] [--tier all|canon|grown] [--kind all|list|map] [--full] [--frame instrument|audit] [--from-residue TOPIC] [--store PATH] [--model CMD]"
+usageLine = "usage: ideonomy consult [SITUATION] [--file PATH] [--hold 0.5] [--tier grown|canon|all] [--kind all|list|map] [--full] [--frame instrument|audit] [--from-residue TOPIC] [--store PATH] [--model CMD]"
 
--- | @ideonomy consult [SITUATION] [--file PATH] [--k 3] [--tier all|canon|grown]
--- [--kind all|list|map] [--full] [--frame instrument|audit]
--- [--from-residue TOPIC] [--store PATH] [--model CMD]@
+-- | @ideonomy consult [SITUATION] [--file PATH] [--hold 0.5]
+-- [--tier grown|canon|all] [--kind all|list|map] [--full]
+-- [--frame instrument|audit] [--from-residue TOPIC] [--store PATH] [--model CMD]@
 cli :: [String] -> IO ()
 cli argv = do
-  let a = parseArgs ["full"] ["file", "k", "tier", "kind", "frame", "from-residue", "store", "model"] argv
+  let a = parseArgs ["full"] ["file", "hold", "tier", "kind", "frame", "from-residue", "store", "model"] argv
       choice n allowed = case opt n a of
         Nothing -> pure Nothing
         Just v | v `elem` allowed -> pure (Just v)
                | otherwise -> usage ("error: --" ++ n ++ " must be one of " ++ joinWith ", " allowed ++ "\n" ++ usageLine)
       asFilter = (>>= \v -> if v == "all" then Nothing else Just v)
-  tier' <- asFilter <$> choice "tier" ["all", "canon", "grown"]
+  tier' <- asFilter . Just . maybe "grown" id <$> choice "tier" ["grown", "canon", "all"]
   kind' <- asFilter <$> choice "kind" ["all", "list", "map"]
   frame <- maybe "instrument" id <$> choice "frame" ["instrument", "audit"]
+  hold <- case opt "hold" a of
+    Nothing -> pure 0.5
+    Just s | [(x, "")] <- reads s, x >= 0, x <= 1 -> pure x
+           | otherwise -> usage ("error: --hold must be a probability\n" ++ usageLine)
   positional <- case positionals a of
     [] -> pure ""
     [s] -> pure s
     _ -> usage usageLine
-  atl <- atlas
+  insts <- filter (\i -> maybe True (== i.tier) tier' && maybe True (== i.kind) kind') <$> atlas
+  let gap near = "nothing in the atlas holds this (" ++ show (length insts) ++ " asked); nearest: "
+                 ++ nearest near ++ " — a territory to grow"
   case opt "from-residue" a of
     Just topic -> do
       let path = R.storePath (opt "store" a) (Just topic)
@@ -288,21 +311,20 @@ cli argv = do
       if null open
         then putStrLn ("no open residue in " ++ path) >> exitWith (ExitFailure 1)
         else mapM_ (\r -> do
-          let found = consult atl r.text 2 tier' kind'
+          (found, near) <- consult insts r.text hold
           putStrLn ("residue " ++ r.id_ ++ " [" ++ R.kindName r.kind ++ "]: " ++ r.text)
-          mapM_ (\inst -> putStrLn ("  -> " ++ inst.name ++ ": " ++ inst.of_)) found
-          if null found then putStrLn "  -> nothing in the atlas matches; a territory to grow" else pure ()
+          mapM_ (\inst -> putStrLn ("  -> " ++ inst.name ++ " " ++ showP inst.holds ++ ": " ++ inst.of_)) found
+          if null found then putStrLn ("  -> " ++ gap near) else pure ()
           putStrLn "") open
     Nothing -> do
       situation <- maybe (pure positional) readFile (opt "file" a)
       if null (strip situation) then usage ("error: give a situation, --file, or --from-residue\n" ++ usageLine) else pure ()
-      let insts = consult atl situation (optInt "k" 3 a) tier' kind'
-      if null insts
-        then putStrLn "nothing in the atlas matches; say it in other words, or this is a territory to grow"
-             >> exitWith (ExitFailure 1)
+      (found, near) <- consult insts situation hold
+      if null found
+        then putStrLn (gap near) >> exitWith (ExitFailure 1)
         else do
-          let text = if frame == "audit" then renderAudit insts situation
-                     else joinWith "\n\n" (map (render (flag "full" a)) insts)
+          let text = if frame == "audit" then renderAudit found situation
+                     else joinWith "\n\n" (map (render (flag "full" a)) found)
           case opt "model" a of
             Just cmd -> command (mkCommand cmd "") text >>= putStrLn
             Nothing -> putStrLn text

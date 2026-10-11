@@ -961,3 +961,16 @@ engineering text. The residue C leaves: 35 of 57 advance and 27 score
 stakes 3, so exhaustive labeling does not yet rank. Scarcity has to be
 imposed, a fixed number of advance slots, before the ordering carries
 information. That is the next arm.
+
+## Consult asks every map (2026-10-10)
+
+The lexical router could not say no: on sixteen real situations it
+returned two maps every time, and a blind three-arm run read that as
+"the atlas hurts" (corpus/baseline-2026-10-02). Asked by judgment
+instead — each grown `of` as a yes/no over the situation, one `judge`
+call — four of sixteen hold and twelve say none, with the nearest
+three named. `consult` is now that: every map asked, the holding ones
+asked for their member with none-of-these allowed, exit 1 on none so
+the gap is a signal `widen` can read. Canon lists carry titles, not
+item-type sentences, and are asked only on `--tier canon`.
+

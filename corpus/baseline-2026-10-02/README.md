@@ -114,9 +114,14 @@ Read in order:
    gate. Growth directed by where people's situations actually fall,
    rather than by the catalog's view of itself.
 
-The shape this asks for: `consult` becomes judgment over every map with
-a *nothing holds* answer, and the tokenizer, idf and BM25 scoring go.
-The Haskell stays offline by emitting the request and rendering the
-reply (`ideonomy consult --ask | judge | ideonomy consult --read`), so
-the suite needs no live model. Not built here; it retires the lexical
-scorer and the test that pins it.
+Built the same night: `consult` is judgment over every map with a
+*nothing holds* answer (exit 1, nearest three named), then a
+which-member choice with none-of-these for each instrument that holds;
+the tokenizer, idf and BM25 scoring are gone. On the same sixteen
+situations, four hold — velocity-bottlenecks 0.68 on a backfill whose
+gate stalled, decision-tree-topologies 0.77 on a cross-venue key design,
+deal-flow-sources 0.58 on the negotiation question, leverage-discoveries
+0.58 on the note about agency — and twelve say none. Canon lists are
+asked only on request: their `of` is a chart title, and a title put to
+the judge reads as topical relevance and fires on everything (six of
+532 held for a one-line situation; forty-two for a long one).
