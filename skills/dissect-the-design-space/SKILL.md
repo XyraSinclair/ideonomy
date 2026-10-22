@@ -47,10 +47,10 @@ P12 combine + P11 gap-find + P19 oracle.
    point in it). Configurable instances give their default and their range.
 
 6. **Count the space and read it.** Compute the naive product, the conditional
-   count, occupancy, and pairwise distances. List the empty cells and label
-   each incoherent (name the entailment), unexplored (a design opportunity), or
-   historical accident. Co-occurrences inside the occupied set are hypotheses
-   until an empty cell is shown incoherent.
+   count, and occupancy. List the empty cells and label each incoherent (name
+   the entailment), unexplored (a design opportunity), or historical accident.
+   Co-occurrences inside the occupied set are hypotheses until an empty cell is
+   shown incoherent.
 
 7. **Build the model the dimensions decide.** Attribute each rule of an
    executable model to the dimension it decides, then differential-test it
@@ -62,11 +62,10 @@ P12 combine + P11 gap-find + P19 oracle.
 
 **The gate**
 
-Coordinates explain behavior in both directions, checked by execution on the
-witness table:
+Checked by execution on the witness table:
 
 - *No hidden dimension.* No two instances with different observed outcomes
-  share a coordinate vector; if two do, a dimension is missing.
+  share a coordinate vector.
 - *No idle dimension.* Every dimension carries a witness on which it changes an
   outcome; a dimension without one is ergonomics or prose, and is cut.
 - *Closed placement.* Zero blank cells in the instance × dimension table.
@@ -78,8 +77,7 @@ witness table:
 Applied to the paper itself. Its nine dimensions pass the witness clause, and
 its placement table closes. The count it never states: the naive product is
 1,728; its own conditionals give 972; adding "no cancellation" and "terminated
-forbids reraise" gives 900. Seven runtimes occupy seven. Tokio and Smol sit one
-dimension apart (reference strength). The paper stops short at step 7's strong
-form: its Redex artifact is one rule file per runtime over a shared platform,
-so no empty cell — aware top-down cancellation, transient cancellation under
-scoped extent — can be run.
+forbids reraise" gives 900. Seven runtimes occupy seven. The paper stops short
+at step 7's strong form: its Redex artifact is one rule file per runtime over a
+shared platform, so no empty cell — aware top-down cancellation, transient
+cancellation under scoped extent — can be run.
