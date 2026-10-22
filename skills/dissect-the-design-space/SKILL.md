@@ -29,9 +29,9 @@ P12 combine + P11 gap-find + P19 oracle.
 
 2. **Fix the inclusion criterion and the denominator.** State what counts as a
    difference (the paper: presence or order of observable effects; excluded:
-   ergonomics and performance) and which instances are in — the focus set and
-   the examined-but-unfocused set — with sources: specs, design records, and
-   reports of surprise.
+   ergonomics and performance) and the instance set per
+   prove-the-coverage-denominator (sources: specs, design records, reports of
+   surprise).
 
 3. **Walk the lifecycle for dimensions.** Organize by the life of the thing
    (start -> end -> interruption), not by instance. At each stage ask which
@@ -40,8 +40,7 @@ P12 combine + P11 gap-find + P19 oracle.
 
 4. **Type the dependency structure.** Mark conditional dimensions (applies only
    when another takes a value) and value entailments (a program that has exited
-   cannot reraise). Name the absent point explicitly ("no cancellation")
-   instead of leaving instances blank.
+   cannot reraise). Name the absent point explicitly ("no cancellation").
 
 5. **Place every instance exactly.** Each instance gets a point on every
    dimension, `n/a` under a stated condition, or `unplaceable` with the reason
@@ -77,12 +76,11 @@ witness table:
 
 ## Example
 
-Applied to the paper itself. Its nine dimensions pass the witness clause — each
-has a program and per-runtime traces — and its placement table closes, with
-C++20 unplaceable. The count it never states: the naive product is 1,728; its
-own conditionals give 972; adding "no cancellation" (JavaScript, C#) and
-"terminated forbids reraise" gives 900. Seven runtimes occupy seven. Tokio and
-Smol sit one dimension apart (reference strength). The paper stops short at
+Applied to the paper itself. Its nine dimensions pass the witness clause, and
+its placement table closes. The count it never states: the naive product is
+1,728; its own conditionals give 972; adding "no cancellation" (JavaScript, C#)
+and "terminated forbids reraise" gives 900. Seven runtimes occupy seven. Tokio
+and Smol sit one dimension apart (reference strength). The paper stops short at
 step 7's strong form: its Redex artifact is one rule file per runtime over a
 shared platform, so no empty cell — aware top-down cancellation, transient
 cancellation under scoped extent — can be run.
