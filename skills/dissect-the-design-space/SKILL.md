@@ -2,8 +2,7 @@
 name: dissect-the-design-space
 description: >-
   When several systems share a name or keywords — async/await across
-  languages, "serializable" across databases, "agent" across frameworks,
-  "consensus" across protocols — and the shared vocabulary is being read as
+  languages, "serializable" across databases, "agent" across frameworks — and the shared vocabulary is being read as
   shared semantics, dissect them into a design space: find scenarios on which
   they disagree, derive one dimension per independent decision behind each
   disagreement, place every instance, then count the product and read its
@@ -23,7 +22,7 @@ P12 combine + P11 gap-find + P19 oracle.
 
 ## Procedure
 
-1. **Open with a divergence witness.** Before any taxonomy, write the smallest
+1. **Open with a divergence witness.** Write the smallest
    scenario on which the instances disagree and run it on each — observed, not
    recalled. Tabulate instance × scenario -> outcome. Identical rows are a
    cluster to split: find the scenario that splits them, or record them as one
@@ -51,9 +50,7 @@ P12 combine + P11 gap-find + P19 oracle.
    (C++20 coroutines: every axis configurable — a generator of the space, not a
    point in it). Configurable instances give their default and their range.
 
-6. **Count the space and read it.** Compute the naive product, the conditional
-   count, and occupancy. Compute pairwise distances and the minimum separating
-   set of dimensions. List the empty cells and label each incoherent (name the
+6. **Count the space and read it.** Compute the naive product, the conditional count, occupancy, pairwise distances, and the minimum separating set of dimensions. List the empty cells and label each incoherent (name the
    entailment), unexplored (a design opportunity), or historical accident.
    Co-occurrences inside the occupied set are hypotheses until an empty cell
    is shown incoherent.
