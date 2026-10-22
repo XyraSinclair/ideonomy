@@ -30,7 +30,7 @@ P12 combine + P11 gap-find + P19 oracle.
 2. **Fix the inclusion criterion and the denominator.** State what counts as a
    difference (the paper: presence or order of observable effects; excluded:
    ergonomics and performance) and the instance set per
-   prove-the-coverage-denominator (sources: specs, design records, reports of
+   `prove-the-coverage-denominator` (sources: specs, design records, reports of
    surprise).
 
 3. **Walk the lifecycle for dimensions.** Organize by the life of the thing
