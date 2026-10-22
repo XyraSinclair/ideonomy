@@ -48,9 +48,8 @@ P12 combine + P11 gap-find + P19 oracle.
 
 6. **Count the space and read it.** Compute the naive product, the conditional
    count, and occupancy. List the empty cells and label each incoherent (name
-   the entailment), unexplored (a design opportunity), or historical accident.
-   Co-occurrences inside the occupied set are hypotheses until an empty cell is
-   shown incoherent.
+   the entailment), unexplored, or historical accident. Co-occurrences inside
+   the occupied set are hypotheses until an empty cell is shown incoherent.
 
 7. **Build the model the dimensions decide.** Attribute each rule of an
    executable model to the dimension it decides, then differential-test it
