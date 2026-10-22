@@ -36,8 +36,7 @@ P12 combine + P11 gap-find + P19 oracle.
 3. **Walk the lifecycle for dimensions.** Organize by the life of the thing
    (start -> end -> interruption), not by instance. At each stage ask which
    decision an implementer cannot avoid; each independent decision is one
-   dimension with named points. A dimension enters only with a witness: a
-   scenario whose outcome flips when that decision changes.
+   dimension with named points.
 
 4. **Type the dependency structure.** Mark conditional dimensions (applies only
    when another takes a value) and value entailments (a program that has exited
@@ -50,11 +49,10 @@ P12 combine + P11 gap-find + P19 oracle.
    point in it). Configurable instances give their default and their range.
 
 6. **Count the space and read it.** Compute the naive product, the conditional
-   count, occupancy, pairwise distances, and the minimum separating set of
-   dimensions. List the empty cells and label each incoherent (name the
-   entailment), unexplored (a design opportunity), or historical accident. Co-
-   occurrences inside the occupied set are hypotheses until an empty cell is
-   shown incoherent.
+   count, occupancy, and pairwise distances. List the empty cells and label
+   each incoherent (name the entailment), unexplored (a design opportunity), or
+   historical accident. Co- occurrences inside the occupied set are hypotheses
+   until an empty cell is shown incoherent.
 
 7. **Build the model the dimensions decide.** Attribute each rule of an
    executable model to the dimension it decides, then differential-test it
@@ -84,8 +82,7 @@ has a program and per-runtime traces — and its placement table closes, with
 C++20 unplaceable. The count it never states: the naive product is 1,728; its
 own conditionals give 972; adding "no cancellation" (JavaScript, C#) and
 "terminated forbids reraise" gives 900. Seven runtimes occupy seven. Tokio and
-Smol sit one dimension apart (reference strength), and three dimensions
-separate all seven. The paper stops short at step 7's strong form: its Redex
-artifact is one rule file per runtime over a shared platform, so no empty cell
-— aware top-down cancellation, transient cancellation under scoped extent — can
-be run.
+Smol sit one dimension apart (reference strength). The paper stops short at
+step 7's strong form: its Redex artifact is one rule file per runtime over a
+shared platform, so no empty cell — aware top-down cancellation, transient
+cancellation under scoped extent — can be run.
