@@ -1,17 +1,17 @@
 ---
 name: dissect-the-design-space
 description: >-
-  When several systems share a name or keywords — async/await across
-  languages, "serializable" across databases, "agent" across frameworks — and the shared vocabulary is being read as
-  shared semantics, dissect them into a design space: find scenarios on which
-  they disagree, derive one dimension per independent decision behind each
-  disagreement, place every instance, then count the product and read its
-  empty cells. The failure it prevents: a family taxonomy that fits by
-  assertion — dimensions that change nothing observable, coordinates that do
-  not predict behavior, a "design space" named but never counted. Triggers on
-  cross-system comparison, porting knowledge between ecosystems, spec and
-  standards review, choosing among implementations, and designing a new member
-  of an existing family.
+  When several systems share a name or keywords — async/await across languages,
+  "serializable" across databases, "agent" across frameworks — and the shared
+  vocabulary is being read as shared semantics, dissect them into a design
+  space: find scenarios on which they disagree, derive one dimension per
+  independent decision behind each disagreement, place every instance, then
+  count the product and read its empty cells. The failure it prevents: a family
+  taxonomy that fits by assertion — dimensions that change nothing observable,
+  coordinates that do not predict behavior, a "design space" named but never
+  counted. Triggers on cross-system comparison, porting knowledge between
+  ecosystems, spec and standards review, choosing among implementations, and
+  designing a new member of an existing family.
 ---
 
 # dissect-the-design-space
@@ -50,10 +50,12 @@ P12 combine + P11 gap-find + P19 oracle.
    (C++20 coroutines: every axis configurable — a generator of the space, not a
    point in it). Configurable instances give their default and their range.
 
-6. **Count the space and read it.** Compute the naive product, the conditional count, occupancy, pairwise distances, and the minimum separating set of dimensions. List the empty cells and label each incoherent (name the
-   entailment), unexplored (a design opportunity), or historical accident.
-   Co-occurrences inside the occupied set are hypotheses until an empty cell
-   is shown incoherent.
+6. **Count the space and read it.** Compute the naive product, the conditional
+   count, occupancy, pairwise distances, and the minimum separating set of
+   dimensions. List the empty cells and label each incoherent (name the
+   entailment), unexplored (a design opportunity), or historical accident. Co-
+   occurrences inside the occupied set are hypotheses until an empty cell is
+   shown incoherent.
 
 7. **Build the model the dimensions decide, and check it against reality.**
    Attribute each rule of an executable model to the dimension it decides, then
