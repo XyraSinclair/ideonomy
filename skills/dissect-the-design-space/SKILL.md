@@ -18,11 +18,8 @@ description: >-
 # dissect-the-design-space
 
 Distilled from Gray, Krishnamurthi & Crichton, "A Design Space Exploration of
-Async/Await" (arXiv:2608.20677): seven runtimes, one keyword pair, three small
-programs, and no two rows of outcomes alike. Organon: P1 enumerate + P5
-dimensionalize + P12 combine + P11 gap-find + P19 oracle. Phase: SENSE ->
-ORIENT -> GENERATE -> JUDGE. Respiratory: expand through divergences, compress
-into dimensions, expand again through the product.
+Async/Await" (arXiv:2608.20677). Organon: P1 enumerate + P5 dimensionalize +
+P12 combine + P11 gap-find + P19 oracle.
 
 ## Procedure
 
@@ -82,22 +79,15 @@ witness table:
 - *Counted product.* The conditional count and occupancy are stated, and every
   empty cell examined carries its label.
 
-A comparison table without witness scenarios, or a design space whose size was
-never computed, does not pass.
-
 ## Example
 
-Applied to the paper itself (2026-10-03). Its nine dimensions pass the witness
-clause — each has a program and per-runtime traces — and its placement table
-closes, with C++20 honestly unplaceable. The count it never states: the naive
-product is 1,728; its own conditionals give 972; adding "no cancellation"
-(JavaScript, C#) and "terminated forbids reraise" gives 900. Seven runtimes
-occupy seven. Tokio and Smol sit one dimension apart (reference strength),
-JavaScript and C# two, and three dimensions separate all seven. The paper stops
-short at step 7's strong form: its Redex artifact is one rule file per runtime
-over a shared platform, so no empty cell — aware top-down cancellation,
-transient cancellation under scoped extent — can be run. The move it leaves
-open: split the rules per dimension, generate the 900 models, run the witness
-and fuzz corpus through each, and measure the behavioral quotient — how many of
-the 900 designs any program can tell apart, and the smallest witness suite
-that separates them.
+Applied to the paper itself. Its nine dimensions pass the witness clause — each
+has a program and per-runtime traces — and its placement table closes, with
+C++20 honestly unplaceable. The count it never states: the naive product is
+1,728; its own conditionals give 972; adding "no cancellation" (JavaScript, C#)
+and "terminated forbids reraise" gives 900. Seven runtimes occupy seven. Tokio
+and Smol sit one dimension apart (reference strength), and three dimensions
+separate all seven. The paper stops short at step 7's strong form: its Redex
+artifact is one rule file per runtime over a shared platform, so no empty cell
+— aware top-down cancellation, transient cancellation under scoped extent — can
+be run.
