@@ -262,7 +262,12 @@ run on two real external corpora, finding named structure where it exists
 three-vendor trial (Claude vs Gemini argued, sides swapped for balance, local
 Qwen judged) whose swap-stable verdict went *against* the maintainer's own
 publication decision and is committed unedited: the trial engine does not
-flatter its owner. Still undemonstrated: compression depth beyond token-level
+flatter its owner. The maps themselves were judged against what actually
+happened in
+[corpus/fable-maps-2026-11-26-navigation](corpus/fable-maps-2026-11-26-navigation/README.md):
+on real predicaments with reported outcomes, a reasoner's own second pass beats
+the atlas as a whole, and seven maps beat that second pass under two judge
+families. Still undemonstrated: compression depth beyond token-level
 MDL (semantic grouping with model-backed judges). The full labeled denominator
 of what "canonical" means here — covered, named-gap, ruled-out, nothing
 unlabeled — is [docs/canonicality.md](docs/canonicality.md).

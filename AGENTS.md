@@ -44,6 +44,23 @@ shells out to.
   internal-speak, no self-congratulatory naming, and no changelog
   accretion — dated fieldwork narratives go to `docs/fieldnotes.md`.
 
+## Public and private
+
+This repository holds everything, public and private, and is hosted on
+infrastructure we own.
+The public repository is a projection of it: `private/publish` copies only the
+paths listed in `PUBLIC`, and only after its gate has read every outgoing line.
+A new corpus directory or document stays private until a line in `PUBLIC`
+names it, and adding that line is Xyra's decision. Nothing under `private/`
+can be projected; the evaluation lab (situation bank, census and arena runs,
+blind-judging briefs) lives in `private/lab/`. Blind keys and pseudonym
+tables live outside the repository so that no judge reading a run can find
+them. Once per clone: `git config core.hooksPath private/hooks`.
+
+Maps, briefs and counts may go public; the situations that aimed or tested
+them may not. A public record cites withheld situations only by their random
+`withheld-…` tokens and never restates one.
+
 ## Release
 
 `src/Ideonomy/Version.hs` == `.claude-plugin/plugin.json` version ==

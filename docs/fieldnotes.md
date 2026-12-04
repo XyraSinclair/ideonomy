@@ -982,3 +982,11 @@ families and `climb` grows them. Run once: a 0.05 none became a 0.34
 nearest after one breath, with the member read honestly adjacent.
 Record and numbers in
 [`corpus/baseline-2026-10-02/README.md`](../corpus/baseline-2026-10-02/README.md).
+
+## Aimed by predicaments, admitted by outcome (2026-11-26)
+
+684 real predicaments in 27 strata, 335 with reported outcomes, asked of every map by judges that rule a hold only on a literally present member. The census aimed a forty-map navigation fleet at the families real situations needed and no map held; a second census measured the fleet only on situations each map was never shown (exact coverage 394 to 491). Judged blind against what actually happened, the decisive control was a second pass with no map: the old atlas loses to it, the fleet ties it in aggregate, and seven maps beat it under both judge families. The admitted seven name institutional and causal machinery a reasoner does not retrieve unprompted; the losers are reframes it already makes. Record, tables, and limits: [`corpus/fable-maps-2026-11-26-navigation/README.md`](../corpus/fable-maps-2026-11-26-navigation/README.md).
+
+## Aimed at what a second look does not know (2026-11-26)
+
+The navigation fleet's winners and losers split cleanly: maps of institutional and causal machinery beat a reasoner's own second pass, reframes did not. A second fleet of seven was aimed only at that gap, every seed member tested against what a careful reasoner would say unprompted, and every legal and clinical fact checked against current sources. On held-out situations with outcomes, revising with these maps beat revising without them 15 to 8 and 15 to 7 under two judge families, which agreed for the first time. Two maps admitted. Record: [`corpus/fable-maps-2026-11-26-retrieval/README.md`](../corpus/fable-maps-2026-11-26-retrieval/README.md).
