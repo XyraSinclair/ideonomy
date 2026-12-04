@@ -46,8 +46,8 @@ shells out to.
 
 ## Public and private
 
-This repository holds everything, public and private, and is hosted on
-infrastructure we own.
+This repository holds everything, public and private, and lives in a private
+home kept on more than one host.
 The public repository is a projection of it: `private/publish` copies only the
 paths listed in `PUBLIC`, and only after its gate has read every outgoing line.
 A new corpus directory or document stays private until a line in `PUBLIC`
